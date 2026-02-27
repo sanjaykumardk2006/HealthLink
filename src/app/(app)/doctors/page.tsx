@@ -102,7 +102,15 @@ export default function DoctorsPage() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {hospitals.map((hospital) => (
             <Card key={hospital.id} className="overflow-hidden">
-                <Image src={hospital.image} alt={hospital.name} width={400} height={250} className="w-full h-32 object-cover" data-ai-hint="hospital exterior"/>
+                <Image 
+                    src={hospital.image} 
+                    alt={hospital.name} 
+                    width={400} 
+                    height={250} 
+                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    className="w-full h-auto object-cover" 
+                    data-ai-hint="hospital exterior"
+                />
                 <CardHeader>
                     <CardTitle className='text-lg'>{hospital.name}</CardTitle>
                     <CardDescription>{hospital.location}</CardDescription>
