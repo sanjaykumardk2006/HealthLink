@@ -135,7 +135,7 @@ export default function Dashboard() {
           <CardHeader>
             <CardTitle>Consultation History</CardTitle>
           </CardHeader>
-          <CardContent className="pl-2">
+          <CardContent>
              <ChartContainer config={chartConfig} className="h-[250px] w-full">
               <BarChart accessibilityLayer data={chartData}>
                 <CartesianGrid vertical={false} />
