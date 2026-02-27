@@ -1,0 +1,208 @@
+import { Button } from '@/components/ui/button';
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from '@/components/ui/card';
+import {
+  ArrowUpRight,
+  Calendar,
+  HeartPulse,
+  Stethoscope,
+} from 'lucide-react';
+import Link from 'next/link';
+import { appointments, Doctor } from '@/lib/data';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { PlaceHolderImages } from '@/lib/placeholder-images';
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart"
+import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
+
+const chartData = [
+  { month: "January", consultations: 186 },
+  { month: "February", consultations: 305 },
+  { month: "March", consultations: 237 },
+  { month: "April", consultations: 73 },
+  { month: "May", consultations: 209 },
+  { month: "June", consultations: 214 },
+]
+
+const chartConfig = {
+  consultations: {
+    label: "Consultations",
+    color: "hsl(var(--primary))",
+  },
+}
+
+export default function Dashboard() {
+  const upcomingAppointments = appointments.filter(
+    (a) => a.status === 'Upcoming'
+  );
+
+  const DoctorAvatar = ({ doctor }: { doctor: Doctor }) => {
+    const avatar = PlaceHolderImages.find((img) => img.id === doctor.image);
+    return (
+      <Avatar>
+        {avatar && <AvatarImage src={avatar.imageUrl} alt={doctor.name} />}
+        <AvatarFallback>{doctor.name.charAt(0)}</AvatarFallback>
+      </Avatar>
+    );
+  };
+
+  return (
+    <div className="flex flex-col gap-6">
+      <div className="space-y-1.5">
+        <h1 className="text-3xl font-bold tracking-tight font-headline">
+          Welcome back, Patient!
+        </h1>
+        <p className="text-muted-foreground">
+          Here&apos;s a summary of your health and upcoming appointments.
+        </p>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">
+              Upcoming Appointments
+            </CardTitle>
+            <Calendar className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">{upcomingAppointments.length}</div>
+            <p className="text-xs text-muted-foreground">
+              appointments this month
+            </p>
+          </CardContent>
+        </Card>
+        <Card className="bg-primary text-primary-foreground">
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Symptom Check</CardTitle>
+            <HeartPulse className="h-4 w-4 text-primary-foreground/70" />
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-primary-foreground/80 mb-4">
+              Feeling unwell? Get an AI-powered analysis.
+            </p>
+            <Button variant="secondary" asChild className="w-full">
+              <Link href="/symptom-checker">
+                Start Symptom Checker <ArrowUpRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+        <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">Find a Doctor</CardTitle>
+            <Stethoscope className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+             <p className="text-sm text-muted-foreground mb-4">
+              Need a consultation? Find the right specialist.
+            </p>
+            <Button variant="outline" asChild className="w-full">
+               <Link href="/doctors">
+                Browse Doctors <ArrowUpRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </CardContent>
+        </Card>
+         <Card>
+          <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
+            <CardTitle className="text-sm font-medium">
+              Health Activity
+            </CardTitle>
+            <HeartPulse className="h-4 w-4 text-muted-foreground" />
+          </CardHeader>
+          <CardContent>
+            <div className="text-2xl font-bold">+5%</div>
+            <p className="text-xs text-muted-foreground">
+              from last month
+            </p>
+          </CardContent>
+        </Card>
+      </div>
+
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
+        <Card className="lg:col-span-4">
+          <CardHeader>
+            <CardTitle>Consultation History</CardTitle>
+          </CardHeader>
+          <CardContent className="pl-2">
+             <ChartContainer config={chartConfig} className="h-[250px] w-full">
+              <BarChart accessibilityLayer data={chartData}>
+                <CartesianGrid vertical={false} />
+                <XAxis
+                  dataKey="month"
+                  tickLine={false}
+                  tickMargin={10}
+                  axisLine={false}
+                  tickFormatter={(value) => value.slice(0, 3)}
+                />
+                <ChartTooltip
+                  cursor={false}
+                  content={<ChartTooltipContent indicator="dashed" />}
+                />
+                <Bar dataKey="consultations" fill="var(--color-consultations)" radius={4} />
+              </BarChart>
+            </ChartContainer>
+          </CardContent>
+        </Card>
+        <Card className="lg:col-span-3">
+          <CardHeader>
+            <CardTitle>Upcoming Appointments</CardTitle>
+            <CardDescription>
+              You have {upcomingAppointments.length} appointments scheduled.
+            </CardDescription>
+          </CardHeader>
+          <CardContent className="grid gap-6">
+            {upcomingAppointments.length > 0 ? (
+              upcomingAppointments.map((appointment) => (
+                <div
+                  key={appointment.id}
+                  className="flex items-center justify-between space-x-4"
+                >
+                  <div className="flex items-center space-x-4">
+                    <DoctorAvatar doctor={appointment.doctor} />
+                    <div>
+                      <p className="text-sm font-medium leading-none">
+                        {appointment.doctor.name}
+                      </p>
+                      <p className="text-sm text-muted-foreground">
+                        {appointment.doctor.specialty}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-sm font-medium">
+                      {new Date(appointment.date).toLocaleDateString('en-US', {
+                        month: 'long',
+                        day: 'numeric',
+                      })}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {appointment.time}
+                    </p>
+                  </div>
+                </div>
+              ))
+            ) : (
+              <div className="text-center text-muted-foreground py-8">
+                <Calendar className="mx-auto h-12 w-12" />
+                <p className="mt-4">No upcoming appointments.</p>
+                <Button size="sm" variant="outline" className="mt-4" asChild>
+                  <Link href="/doctors">Book Now</Link>
+                </Button>
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}
