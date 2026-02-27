@@ -9,6 +9,13 @@ import {
   CardTitle,
 } from '@/components/ui/card';
 import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@/components/ui/carousel";
+import {
   ArrowUpRight,
   Calendar,
   HeartPulse,
@@ -44,7 +51,7 @@ export default function Dashboard() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div className="space-y-1.5">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
           Welcome back, Alex!
@@ -53,6 +60,44 @@ export default function Dashboard() {
           Here&apos;s a summary of your health and upcoming appointments.
         </p>
       </div>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4 font-headline">Our Partner Hospitals</h2>
+        <Carousel
+          opts={{
+            align: "start",
+          }}
+          className="w-full"
+        >
+          <CarouselContent>
+            {hospitals.map((hospital) => (
+              <CarouselItem key={hospital.id} className="sm:basis-1/2 lg:basis-1/3">
+                <div className="p-1 h-full">
+                  <Card className="overflow-hidden flex flex-col h-full">
+                      <Image 
+                          src={hospital.image} 
+                          alt={hospital.name} 
+                          width={400} 
+                          height={250}
+                          className="w-full h-48 object-cover" 
+                          data-ai-hint="hospital exterior"
+                      />
+                      <CardHeader className="flex-grow">
+                          <CardTitle className='text-lg'>{hospital.name}</CardTitle>
+                          <CardDescription>{hospital.location}</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                          <Button className="w-full">Application Form</Button>
+                      </CardContent>
+                  </Card>
+                </div>
+              </CarouselItem>
+            ))}
+          </CarouselContent>
+          <CarouselPrevious className="hidden sm:flex" />
+          <CarouselNext className="hidden sm:flex" />
+        </Carousel>
+      </section>
 
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
         <Card>
@@ -176,33 +221,6 @@ export default function Dashboard() {
           </CardContent>
         </Card>
       </div>
-
-      <section>
-        <h2 className="text-2xl font-semibold mb-4 font-headline">Our Partner Hospitals</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {hospitals.map((hospital) => (
-            <Card key={hospital.id} className="overflow-hidden flex flex-col">
-                <Image 
-                    src={hospital.image} 
-                    alt={hospital.name} 
-                    width={400} 
-                    height={250}
-                    loading="lazy"
-                    className="w-full h-auto object-cover" 
-                    data-ai-hint="hospital exterior"
-                />
-                <CardHeader className="flex-grow">
-                    <CardTitle className='text-lg'>{hospital.name}</CardTitle>
-                    <CardDescription>{hospital.location}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <Button className="w-full">Application Form</Button>
-                </CardContent>
-            </Card>
-          ))}
-        </div>
-      </section>
-
     </div>
   );
 }
