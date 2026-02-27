@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, memo } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -12,7 +12,7 @@ import { Search, Star } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import Image from 'next/image';
 
-const DoctorCard = ({ doctor }: { doctor: Doctor }) => {
+const DoctorCard = memo(({ doctor }: { doctor: Doctor }) => {
   const avatar = PlaceHolderImages.find((img) => img.id === doctor.image);
   return (
     <Card className="hover:shadow-md transition-shadow">
@@ -33,7 +33,9 @@ const DoctorCard = ({ doctor }: { doctor: Doctor }) => {
       </CardContent>
     </Card>
   );
-};
+});
+DoctorCard.displayName = 'DoctorCard';
+
 
 export default function DoctorsPage() {
   const [searchTerm, setSearchTerm] = useState('');
@@ -106,8 +108,8 @@ export default function DoctorsPage() {
                     src={hospital.image} 
                     alt={hospital.name} 
                     width={400} 
-                    height={250} 
-                    sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
+                    height={250}
+                    loading="lazy"
                     className="w-full h-auto object-cover" 
                     data-ai-hint="hospital exterior"
                 />

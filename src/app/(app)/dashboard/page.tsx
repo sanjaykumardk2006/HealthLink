@@ -18,28 +18,14 @@ import Link from 'next/link';
 import { appointments, Doctor } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import {
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart"
-import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
+import dynamic from 'next/dynamic';
+import { Skeleton } from '@/components/ui/skeleton';
 
-const chartData = [
-  { month: "January", consultations: 186 },
-  { month: "February", consultations: 305 },
-  { month: "March", consultations: 237 },
-  { month: "April", consultations: 73 },
-  { month: "May", consultations: 209 },
-  { month: "June", consultations: 214 },
-]
+const ConsultationChart = dynamic(() => import('./consultation-chart').then(mod => mod.ConsultationChart), {
+  ssr: false,
+  loading: () => <Skeleton className="h-[250px] w-full" />,
+})
 
-const chartConfig = {
-  consultations: {
-    label: "Consultations",
-    color: "hsl(var(--primary))",
-  },
-}
 
 export default function Dashboard() {
   const upcomingAppointments = appointments.filter(
@@ -136,23 +122,7 @@ export default function Dashboard() {
             <CardTitle>Consultation History</CardTitle>
           </CardHeader>
           <CardContent className="p-4 pt-0">
-             <ChartContainer config={chartConfig} className="h-[250px] w-full">
-              <BarChart accessibilityLayer data={chartData}>
-                <CartesianGrid vertical={false} />
-                <XAxis
-                  dataKey="month"
-                  tickLine={false}
-                  tickMargin={10}
-                  axisLine={false}
-                  tickFormatter={(value) => value.slice(0, 3)}
-                />
-                <ChartTooltip
-                  cursor={false}
-                  content={<ChartTooltipContent indicator="dashed" />}
-                />
-                <Bar dataKey="consultations" fill="var(--color-consultations)" radius={4} />
-              </BarChart>
-            </ChartContainer>
+             <ConsultationChart />
           </CardContent>
         </Card>
         <Card className="lg:col-span-1">

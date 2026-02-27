@@ -6,8 +6,9 @@ import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Calendar, Clock, Video } from 'lucide-react';
 import Link from 'next/link';
+import { memo } from 'react';
 
-const AppointmentCard = ({ appointment }: { appointment: { id: string, doctor: Doctor, date: string, time: string, status: 'Upcoming' | 'Past', consultationId: string } }) => {
+const AppointmentCard = memo(({ appointment }: { appointment: { id: string, doctor: Doctor, date: string, time: string, status: 'Upcoming' | 'Past', consultationId: string } }) => {
   const avatar = PlaceHolderImages.find((img) => img.id === appointment.doctor.image);
   const isUpcoming = appointment.status === 'Upcoming';
 
@@ -52,7 +53,8 @@ const AppointmentCard = ({ appointment }: { appointment: { id: string, doctor: D
       </CardContent>
     </Card>
   );
-};
+});
+AppointmentCard.displayName = 'AppointmentCard';
 
 export default function AppointmentsPage() {
   const upcomingAppointments = appointments.filter((a) => a.status === 'Upcoming');
