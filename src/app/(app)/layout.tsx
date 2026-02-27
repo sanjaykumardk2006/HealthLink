@@ -14,6 +14,7 @@ import { Logo } from '@/components/logo';
 import { AppNav } from '@/components/app-nav';
 import Link from 'next/link';
 import { Input } from '@/components/ui/input';
+import { Chatbot } from '@/components/chatbot';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -47,6 +48,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                   type="search"
                   placeholder="Search..."
                   className="w-full appearance-none bg-background pl-8 shadow-none md:w-2/3 lg:w-1/3"
+                  suppressHydrationWarning
                 />
               </div>
             </form>
@@ -60,6 +62,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         <main className="flex-1 overflow-auto p-4 sm:p-6 lg:p-8">
           {children}
         </main>
+        <Chatbot />
       </SidebarInset>
     </SidebarProvider>
   );
