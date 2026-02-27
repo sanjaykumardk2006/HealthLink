@@ -98,7 +98,7 @@ export default function LandingPage() {
                 </p>
               </div>
             </div>
-            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-2 xl:grid-cols-4 mt-12">
+            <div className="mx-auto grid max-w-5xl items-start gap-8 sm:grid-cols-2 md:gap-12 lg:grid-cols-4 mt-12">
               {features.map((feature, index) => (
                 <div key={index} className="grid gap-4 text-center">
                     <div className='mx-auto bg-accent/10 p-4 rounded-full'>{feature.icon}</div>

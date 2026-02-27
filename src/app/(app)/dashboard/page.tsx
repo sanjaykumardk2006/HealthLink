@@ -60,7 +60,7 @@ export default function Dashboard() {
     <div className="flex flex-col gap-6">
       <div className="space-y-1.5">
         <h1 className="text-3xl font-bold tracking-tight font-headline">
-          Welcome back, Patient!
+          Welcome back, Alex!
         </h1>
         <p className="text-muted-foreground">
           Here&apos;s a summary of your health and upcoming appointments.
@@ -130,12 +130,12 @@ export default function Dashboard() {
         </Card>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-7">
-        <Card className="lg:col-span-4">
+      <div className="grid gap-4 md:grid-cols-1 lg:grid-cols-3">
+        <Card className="lg:col-span-2">
           <CardHeader>
             <CardTitle>Consultation History</CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-4 pt-0">
              <ChartContainer config={chartConfig} className="h-[250px] w-full">
               <BarChart accessibilityLayer data={chartData}>
                 <CartesianGrid vertical={false} />
@@ -155,7 +155,7 @@ export default function Dashboard() {
             </ChartContainer>
           </CardContent>
         </Card>
-        <Card className="lg:col-span-3">
+        <Card className="lg:col-span-1">
           <CardHeader>
             <CardTitle>Upcoming Appointments</CardTitle>
             <CardDescription>
