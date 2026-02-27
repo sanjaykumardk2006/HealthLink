@@ -1,6 +1,6 @@
 import type { LucideIcon } from 'lucide-react';
 import {
-  LayoutDashboard,
+  Home,
   HeartPulse,
   Stethoscope,
   Calendar,
@@ -19,9 +19,9 @@ export interface NavItem {
 
 export const navItems: NavItem[] = [
   {
-    title: 'Dashboard',
+    title: 'Home',
     href: '/dashboard',
-    icon: LayoutDashboard,
+    icon: Home,
   },
   {
     title: 'Symptom Checker',
