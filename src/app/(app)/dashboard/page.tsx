@@ -15,11 +15,12 @@ import {
   Stethoscope,
 } from 'lucide-react';
 import Link from 'next/link';
-import { appointments, Doctor } from '@/lib/data';
+import { appointments, Doctor, hospitals } from '@/lib/data';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 import dynamic from 'next/dynamic';
 import { Skeleton } from '@/components/ui/skeleton';
+import Image from 'next/image';
 
 const ConsultationChart = dynamic(() => import('./consultation-chart').then(mod => mod.ConsultationChart), {
   ssr: false,
@@ -175,6 +176,33 @@ export default function Dashboard() {
           </CardContent>
         </Card>
       </div>
+
+      <section>
+        <h2 className="text-2xl font-semibold mb-4 font-headline">Our Partner Hospitals</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {hospitals.map((hospital) => (
+            <Card key={hospital.id} className="overflow-hidden flex flex-col">
+                <Image 
+                    src={hospital.image} 
+                    alt={hospital.name} 
+                    width={400} 
+                    height={250}
+                    loading="lazy"
+                    className="w-full h-auto object-cover" 
+                    data-ai-hint="hospital exterior"
+                />
+                <CardHeader className="flex-grow">
+                    <CardTitle className='text-lg'>{hospital.name}</CardTitle>
+                    <CardDescription>{hospital.location}</CardDescription>
+                </CardHeader>
+                <CardContent>
+                    <Button className="w-full">Application Form</Button>
+                </CardContent>
+            </Card>
+          ))}
+        </div>
+      </section>
+
     </div>
   );
 }
