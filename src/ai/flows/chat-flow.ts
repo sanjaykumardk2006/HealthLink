@@ -12,7 +12,7 @@ import {z} from 'genkit';
 // Note: genkit's `Message` type is `{role: 'user'|'model'|'system', content: Part[]}`
 // and `Part` is `{text?: string, media?: ...}`.
 // This schema is compatible with what the component sends.
-export const ChatInputSchema = z.object({
+const ChatInputSchema = z.object({
   history: z.array(
     z.object({
       role: z.enum(['user', 'model']),
